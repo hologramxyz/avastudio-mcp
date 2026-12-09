@@ -33,7 +33,7 @@ goal, reference links and supplied assets into the selected workflow.
   `research_post` (one post's breakdown) and `research_competitors` show the
   library as Studio does; `research_sessions_list` / `research_session_get`
   reopen past questions. To act on an answer: remix a post with `can_remix`
-  through `source_add { url }` then `concepts_draft_from_source`, or start a
+  through `source_add { url, brand_id }` then `concepts_draft_from_source`, or start a
   campaign with `campaign_create` using `campaign_seed.brief` and
   `campaign_seed.reference_post_urls`.
 - **The user asks for a carousel or static post:** create with
