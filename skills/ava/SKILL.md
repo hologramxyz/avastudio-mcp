@@ -32,7 +32,11 @@ goal, reference links and supplied assets into the selected workflow.
   `research_library` (filter by brand category, format, posts or carousels),
   `research_post` (one post's breakdown) and `research_competitors` show the
   library as Studio does; `research_sessions_list` / `research_session_get`
-  reopen past questions. To act on an answer: remix a post with `can_remix`
+  reopen past questions. Questions about competitors or paid ads ("what ads
+  is X running?") also get a "Paid ads:" part with competitors' Meta ads,
+  cited as `(ad <id>)`; relay the advertiser, what the ad says and how long
+  it has run, and open `studio_url` for the ad cards.
+  To act on an answer: remix a post with `can_remix`
   through `source_add { url, brand_id }` then `concepts_draft_from_source`, or start a
   campaign with `campaign_create` using `campaign_seed.brief` and
   `campaign_seed.reference_post_urls`.
