@@ -1,6 +1,6 @@
 ---
 name: ava
-description: Use Ava Studio to research references, clone videos or photo carousels, manage campaigns and brand media, continue saved project conversations, generate media, and edit or export projects through its hosted MCP tools.
+description: Use Ava Studio to ask research questions and browse viral posts, research references, clone videos or photo carousels, manage campaigns and brand media, continue saved project conversations, generate media, and edit or export projects through its hosted MCP tools.
 ---
 
 # Ava Studio workflows
@@ -22,6 +22,20 @@ goal, reference links and supplied assets into the selected workflow.
   and use `creative_produce` after production approval. Keep the same
   `campaign_id` throughout. Creating a campaign or linking a project does not run
   the planner; verify the actual run before claiming campaign planning happened.
+- **The user asks a research or strategy question** ("what are my competitors
+  posting?", "which formats sell candles?", "give me 3 hooks", "show me posts
+  like this one"): use `research_ask { brand_id, question }`, Studio's Research
+  tab (40 credits plus AI usage; say so first). Poll `jobs_get`, then relay the
+  answer with the posts behind each point. When the result has `quick_check`,
+  ask the user and send their choice with the same `session_id`; follow-ups
+  use that `session_id` too. To browse instead of asking, the free
+  `research_library` (filter by brand category, format, posts or carousels),
+  `research_post` (one post's breakdown) and `research_competitors` show the
+  library as Studio does; `research_sessions_list` / `research_session_get`
+  reopen past questions. To act on an answer: remix a post with `can_remix`
+  through `source_add { url, brand_id }` then `concepts_draft_from_source`, or start a
+  campaign with `campaign_create` using `campaign_seed.brief` and
+  `campaign_seed.reference_post_urls`.
 - **The user asks for a carousel or static post:** create with
   `project_create { project_type: "image", title, aspect_ratio }`, then use
   `project_ask` on the same project through planning and approved generation.
